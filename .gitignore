@@ -1,0 +1,21 @@
+# Visual Studio y compilación
+.vs/
+**/bin/
+**/obj/
+**/packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.local.json
+*.pfx
+*.p12
+
+# Resultados locales de pruebas
+TestResults/
