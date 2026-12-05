@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{\usepackage[spanish]{babel}}{}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{top=2.35cm,bottom=2.25cm,left=2.45cm,right=2.45cm}
+\usepackage{xcolor,booktabs,tabularx,longtable,array}
+\usepackage{fancyhdr,titlesec}
+\definecolor{azulvip}{HTML}{14284B}
+\definecolor{doradovip}{HTML}{C9A24B}
+\definecolor{grisvip}{HTML}{F3F5F7}
+\definecolor{bordevip}{HTML}{D7DFE9}
+\newcommand{\Institucion}{Universidad de las Fuerzas Armadas ESPE}
+\newcommand{\Carrera}{Tecnologías de la Información}
+\newcommand{\Asignatura}{Desarrollo Web para Integración de Tecnologías}
+\newcommand{\Docente}{JUAN FERNANDO GALARRAGA HURTADO}
+\newcommand{\NumGrupo}{6}
+\newcommand{\FechaEntrega}{27 de noviembre de 2026}
+\newcommand{\Integrantes}{%
+DYLAN FERNANDO CAJAS RUEDA\\[4pt]
+SANTIAGO MAURICIO NOGALES PAÑORA}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.48em}
+\renewcommand{\arraystretch}{1.23}
+\setcounter{tocdepth}{2}
+\titleformat{\section}{\Large\bfseries\color{azulvip}}{\thesection.}{.65em}{}[\vspace{1pt}{\color{doradovip}\titlerule}]
+\titleformat{\subsection}{\large\bfseries\color{azulvip}}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{azulvip}}{\thesubsubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{azulvip} Aerolínea VIP}
+\fancyhead[R]{\footnotesize\color{azulvip} Primera Entrega · Grupo \NumGrupo}
+\fancyfoot[C]{\footnotesize\color{gray} \thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\headheight}{15pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.9cm}
+{\color{doradovip}\rule{.95\textwidth}{1.4pt}\par}
+\vspace{.65cm}
+{\Large\bfseries\color{azulvip}
+DESARROLLO INTEGRAL DE UN SISTEMA WEB\\[6pt]
+MONOLÍTICO PARA LA COMPRA, RESERVA Y\\[6pt]
+ADMINISTRACIÓN DE PASAJES DE UNA\\[6pt]
+AEROLÍNEA VIP\par}
+\vspace{.65cm}
+{\color{doradovip}\rule{.95\textwidth}{1.4pt}\par}
+\vspace{.7cm}
+{\LARGE\bfseries\color{azulvip} Primera Entrega --- Segundo Parcial\par}
+\vspace{.2cm}
+{\normalsize Evaluación de las decisiones del proyecto\par}
+\vspace{1.4cm}
+\begin{tabularx}{.95\textwidth}{@{}>{\bfseries}p{2.6cm}X@{}}
+Institución: & \Institucion\\[9pt]
+Carrera: & \Carrera\\[9pt]
+Asignatura: & \Asignatura\\[9pt]
+Docente: & \Docente\\[9pt]
+Grupo \NumGrupo: & \begin{tabular}[t]{@{}l@{}}\Integrantes\end{tabular}\\[15pt]
+Fecha: & \FechaEntrega
+\end{tabularx}
+\vfill
+\end{titlepage}
+\section*{Destinos y operación de la flota}
+La evaluación contrasta las políticas de diseño con su implementación en el proyecto del Grupo 6. Los resultados describen el comportamiento definido en el código de la primera entrega.
+\subsection*{DP-01 · Aeropuerto de Galápagos}
+\textbf{Propuesta.} Utilizar GPS (Seymour, en Baltra) como destino insular del ejercicio.\par
+\textbf{Resultado.} El catálogo inicial registra GPS con el nombre «Galápagos». Las rutas dominicales de ida y regreso utilizan ese aeropuerto.\par
+\textbf{Impacto.} La búsqueda de vuelos y la definición de rutas comparten un único destino insular.\par
+\subsection*{DP-02 · Asignación de los tres jets}
+\textbf{Propuesta.} Comprobar la ubicación de cada aeronave, su destino previo y los horarios antes de asignarla.\par
+\textbf{Resultado.} El generador distribuye los vuelos entre tres Phenom 300E disponibles y evita superposiciones. La asignación no verifica dónde terminó el vuelo anterior.\par
+\textbf{Impacto.} Dos vuelos pueden ser compatibles en horario aunque el jet termine el primero en una ciudad distinta de aquella donde empieza el segundo.\par
+\subsection*{DP-03 · Preparación y desplazamiento}
+\textbf{Propuesta.} Reservar 30 minutos antes y después de cada vuelo, exigir un tiempo definido para los traslados.\par
+\textbf{Resultado.} La ocupación de la aeronave se calcula entre la salida y la llegada programadas, sin un margen adicional de preparación.\par
+\textbf{Impacto.} El horario puede admitir dos operaciones consecutivas sin reservar tiempo para el alistamiento.\par
+\newpage
+\section*{Tarifas y pagos}
+\subsection*{DP-04 · Tarifas y moneda}
+\textbf{Propuesta.} Cobrar en dólares por pasajero y por tramo: USD 450 en rutas continentales y USD 650 en rutas insulares.\par
+\textbf{Resultado.} El catálogo contiene ambas tarifas. El servidor calcula el total de la reserva con el precio del vuelo y la cantidad de pasajeros.\par
+\textbf{Impacto.} Una reserva para dos pasajeros en el tramo Guayaquil--Galápagos tiene un importe de USD 1.300.\par
+\subsection*{DP-05 · Impuestos y comprobantes}
+\textbf{Propuesta.} Emitir documentos académicos de compra, confirmación y reversión, sin incorporar tasas ficticias.\par
+\textbf{Resultado.} Al aprobar el pago, el sistema genera en MongoDB un comprobante con el prefijo CMP, la fecha, la reserva y el total. La cancelación actualiza el estado de la compra.\par
+\textbf{Impacto.} La compra tiene un comprobante consultable. El cambio de estado por reembolso no genera por sí solo una nota de crédito.\par
+\subsection*{DP-06 · Proveedor de pagos}
+\textbf{Propuesta.} Simular la autorización de la tarjeta localmente y rechazar las numeraciones terminadas en 0000.\par
+\textbf{Resultado.} Tras validar la tarjeta y el vencimiento, el simulador registra el pago como aprobado o rechazado según los cuatro últimos dígitos.\par
+\textbf{Impacto.} Un rechazo deja la compra fallida y permite reintentar mientras la reserva siga vigente. La aprobación confirma la reserva y genera su comprobante.\par
+\newpage
+\section*{Reservas y cancelaciones}
+\subsection*{DP-07 · Vigencia de la reserva}
+\textbf{Propuesta.} Retener el asiento durante 30 minutos, con la salida del vuelo como límite.\par
+\textbf{Resultado.} La aplicación calcula el vencimiento sumando 24 horas al momento de creación. Ese cálculo no toma el mínimo entre el plazo y la salida.\par
+\textbf{Impacto.} La retención puede durar más que en la propuesta. La fecha guardada determina cuándo se libera el asiento de una reserva pendiente.\par
+\subsection*{DP-08 · Cancelaciones y reembolsos}
+\textbf{Propuesta.} Permitir cancelar antes de la salida y revertir íntegramente una compra pagada con 24 horas de anticipación y sin check-in.\par
+\textbf{Resultado.} En esta versión, una reserva pendiente admite cancelación. Para una pagada se exigen más de 24 horas. El proceso libera los asientos y marca la compra como reembolsada.\par
+\textbf{Impacto.} El asiento vuelve al inventario. El reembolso queda representado por el estado de la compra, sin una transferencia bancaria.\par
+\subsection*{DP-09 · Venta por tramos}
+\textbf{Propuesta.} Ofrecer el itinerario completo y los tramos insulares individuales, con el mismo inventario por vuelo.\par
+\textbf{Resultado.} El catálogo admite los tramos individuales. Cada reserva guarda un solo identificador de vuelo.\par
+\textbf{Impacto.} Comprar dos tramos requiere reservas separadas. La ocupación se controla por vuelo y asiento.\par
+\newpage
+\section*{Conexiones, cabina y embarque}
+\subsection*{DP-10 · Conexión en Guayaquil}
+\textbf{Propuesta.} Exigir al menos 60 minutos entre la llegada a Guayaquil y la salida del siguiente tramo.\par
+\textbf{Resultado.} El horario dominical prevé una hora de conexión en Guayaquil, tanto de ida como de regreso. La primera versión no aplica ese mínimo como regla al editar los horarios.\par
+\textbf{Impacto.} El horario inicial respeta la escala. Una modificación posterior puede reducir el tiempo disponible para el transbordo.\par
+\subsection*{DP-11 · Distribución de asientos}
+\textbf{Propuesta.} Representar siete plazas con los códigos 1D, 2D, 2I, 3D, 3I, 4D y 4I.\par
+\textbf{Resultado.} La aplicación conserva las siete plazas y las identifica de forma consecutiva, de A1 a A7.\par
+\textbf{Impacto.} La selección y el registro de ocupación utilizan los mismos códigos. La etiqueta ya no indica el lado de la cabina.\par
+\subsection*{DP-12 · Ventana de check-in}
+\textbf{Propuesta.} Abrir el registro 24 horas antes y cerrarlo una hora antes de la salida, para pasajeros confirmados.\par
+\textbf{Resultado.} El servicio comprueba la asignación, el estado pagado de la reserva y que el vuelo esté programado. En la primera versión incluye el instante exacto de cierre.\par
+\textbf{Impacto.} El pasajero debe cumplir las condiciones de horario y pago. Un índice único evita registrar dos veces la misma asignación.\par
+\newpage
+\section*{Atención y alcance del sistema}
+\subsection*{DP-13 · Atención en mostrador}
+\textbf{Propuesta.} Localizar la reserva por código y documento y permitir únicamente las operaciones de atención al pasajero.\par
+\textbf{Resultado.} El mostrador consulta por código de reserva. La búsqueda no solicita el documento como segundo dato. El acceso se controla por rol.\par
+\textbf{Impacto.} El personal puede localizar la reserva para atender al pasajero, el código constituye el criterio de identificación en esa pantalla.\par
+\subsection*{DP-14 · Recuperación del servicio}
+\textbf{Propuesta.} Diferir la definición de los tiempos de recuperación y de la pérdida de datos tolerable.\par
+\textbf{Resultado.} El proyecto inicializa los catálogos operacionales y los perfiles de acceso. La primera entrega no aporta una restauración ejecutada ni tiempos medidos.\par
+\textbf{Impacto.} Recrear datos iniciales permite poner en marcha el sistema, pero no recupera el historial de reservas y compras.\par
+\subsection*{DP-15 · Alcance normativo}
+\textbf{Propuesta.} Limitar las operaciones al ámbito académico y reservar la revisión normativa para una etapa posterior.\par
+\textbf{Resultado.} Los cobros y reembolsos se representan mediante operaciones simuladas y cambios de estado.\par
+\textbf{Impacto.} Los comprobantes documentan el ejercicio académico. Su emisión no acredita un cobro bancario ni una certificación aeronáutica.\par
+\end{document}
