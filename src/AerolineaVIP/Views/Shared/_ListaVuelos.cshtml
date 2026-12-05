@@ -1,0 +1,33 @@
+@model List<AerolineaVIP.Models.Vuelo>
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No hay vuelos que coincidan con la busqueda.</div>
+}
+else
+{
+<div class="table-responsive">
+<table class="table table-hover align-middle bg-white">
+    <thead><tr><th>Fecha</th><th>Ruta</th><th>Salida</th><th>Llegada</th><th>Precio</th><th>Asientos libres</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr>
+            <td>@r.Fecha.ToString("dd/MM/yyyy")</td>
+            <td>@r.Origen.Codigo - @r.Destino.Codigo <small class="text-muted">(@r.Origen.Ciudad a @r.Destino.Ciudad)</small></td>
+            <td>@r.HoraSalida</td>
+            <td>@r.HoraLlegada</td>
+            <td>@r.Ruta.Precio.ToString("C2")</td>
+            <td>@r.Disponibles</td>
+            <td class="text-end">
+                <a asp-controller="Vuelos" asp-action="Disponibilidad" asp-route-id="@r.Id" class="btn btn-sm btn-outline-secondary">Disponibilidad</a>
+                @if (r.Disponibles > 0)
+                {
+                    <a asp-controller="Reservas" asp-action="Seleccionar" asp-route-id="@r.Id" class="btn btn-sm btn-primary">Reservar</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>
+}

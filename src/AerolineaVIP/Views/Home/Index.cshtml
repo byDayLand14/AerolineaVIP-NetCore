@@ -1,0 +1,24 @@
+@{ ViewData["Title"] = "Inicio"; }
+
+<div class="portada-banner">
+    <img src="~/Imagenes/portada.jpg" alt="Jet privado al atardecer listo para el embarque" />
+</div>
+
+<section class="hero mb-4">
+    <h1 class="display-5">Vuela en <span>jet privado</span></h1>
+    <p class="lead">Aerolinea VIP conecta Quito, Guayaquil, Manta y Galapagos con vuelos de hasta 7 pasajeros.</p>
+    <div class="tarjeta text-dark mt-3"><partial name="_BuscarForm" /></div>
+</section>
+
+<div class="row g-3">
+    <div class="col-md-4"><div class="tarjeta h-100"><h5>Reserva en minutos</h5><p class="mb-0">Elija vuelo y asiento; su reserva se retiene durante 24 horas.</p></div></div>
+    <div class="col-md-4"><div class="tarjeta h-100"><h5>Check-in en linea</h5><p class="mb-0">Disponible desde 24 horas antes de la salida, con pase de abordar.</p></div></div>
+    <div class="col-md-4"><div class="tarjeta h-100"><h5>Comprobante electronico</h5><p class="mb-0">Consulte sus compras y comprobantes en cualquier momento.</p></div></div>
+</div>
+@if (!User.Identity!.IsAuthenticated)
+{
+    <p class="mt-4 text-center">
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary">Iniciar sesion</a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-primary">Crear cuenta</a>
+    </p>
+}

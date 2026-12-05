@@ -1,0 +1,38 @@
+@{
+    var aeropuertos = (List<AerolineaVIP.Models.Aeropuerto>)ViewBag.Aeropuertos;
+    var origenId = ViewBag.OrigenId as string;
+    var destinoId = ViewBag.DestinoId as string;
+    var fecha = (DateTime?)ViewBag.Fecha;
+    var pasajeros = (int?)ViewBag.Pasajeros ?? 1;
+}
+<form asp-controller="Vuelos" asp-action="Resultados" method="get" class="row g-2 align-items-end">
+    <div class="col-md-3">
+        <label class="form-label">Origen</label>
+        <select name="origenId" class="form-select">
+            <option value="">Todos</option>
+            @foreach (var a in aeropuertos)
+            {
+                <option value="@a.Id" selected="@(a.Id == origenId)">@a.Codigo - @a.Ciudad</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Destino</label>
+        <select name="destinoId" class="form-select">
+            <option value="">Todos</option>
+            @foreach (var a in aeropuertos)
+            {
+                <option value="@a.Id" selected="@(a.Id == destinoId)">@a.Codigo - @a.Ciudad</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Fecha de salida</label>
+        <input type="date" name="fecha" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" value="@(fecha?.ToString("yyyy-MM-dd"))" />
+    </div>
+    <div class="col-md-1">
+        <label class="form-label">Pax</label>
+        <input type="number" name="pasajeros" class="form-control" min="1" max="7" value="@pasajeros" />
+    </div>
+    <div class="col-md-2 d-grid"><button class="btn btn-dorado">Buscar</button></div>
+</form>

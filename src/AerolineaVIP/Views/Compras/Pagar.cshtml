@@ -1,0 +1,20 @@
+@model AerolineaVIP.Models.Pago
+@{ ViewData["Title"] = "Pago"; }
+<h1 class="h3">Pago de la reserva @ViewBag.CodigoReserva</h1>
+<div class="tarjeta mb-3">@ViewBag.Ruta<br /><strong>Total a pagar: @(((decimal)ViewBag.Total).ToString("C2"))</strong></div>
+<div class="alert alert-secondary">Pago simulado con fines academicos. Una tarjeta que termine en 0000 sera rechazada. No se guarda el numero completo.</div>
+<form asp-action="Pagar" method="post" autocomplete="off">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="ReservaId" />
+    <div class="row g-3" style="max-width:640px">
+        <div class="col-12"><label asp-for="Titular" class="form-label"></label><input asp-for="Titular" class="form-control" /><span asp-validation-for="Titular" class="text-danger"></span></div>
+        <div class="col-12"><label asp-for="NumeroTarjeta" class="form-label"></label><input asp-for="NumeroTarjeta" class="form-control" inputmode="numeric" maxlength="19" /><span asp-validation-for="NumeroTarjeta" class="text-danger"></span></div>
+        <div class="col-6"><label asp-for="Vencimiento" class="form-label"></label><input asp-for="Vencimiento" class="form-control" placeholder="MM/AA" maxlength="5" /><span asp-validation-for="Vencimiento" class="text-danger"></span></div>
+        <div class="col-6"><label asp-for="Cvv" class="form-label"></label><input asp-for="Cvv" class="form-control" type="password" inputmode="numeric" maxlength="4" /><span asp-validation-for="Cvv" class="text-danger"></span></div>
+    </div>
+    <p class="mt-3">
+        <button type="submit" class="btn btn-dorado">Pagar @(((decimal)ViewBag.Total).ToString("C2"))</button>
+        <a asp-controller="Reservas" asp-action="Detalle" asp-route-id="@Model.ReservaId" class="btn btn-outline-secondary">Volver</a>
+    </p>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

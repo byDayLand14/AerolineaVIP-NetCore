@@ -1,0 +1,22 @@
+@model AerolineaVIP.Models.Vuelo
+@inject Microsoft.Extensions.Options.IOptions<AerolineaVIP.Models.ReglasNegocio> Reglas
+@{ ViewData["Title"] = "Disponibilidad"; }
+<h1 class="h3">Disponibilidad de asientos</h1>
+<div class="tarjeta mb-3">
+    <strong>@Model.Origen.Ciudad (@Model.Origen.Codigo) &rarr; @Model.Destino.Ciudad (@Model.Destino.Codigo)</strong><br />
+    @Model.Fecha.ToString("dddd dd/MM/yyyy") &middot; salida @Model.HoraSalida &middot; llegada @Model.HoraLlegada &middot; @Model.Ruta.Precio.ToString("C2") por asiento
+</div>
+<div class="tarjeta">
+    <p>Asientos libres: <strong>@Model.Disponibles</strong></p>
+    @foreach (var a in Reglas.Value.Asientos)
+    {
+        <span class="asiento @(Model.Ocupados.Contains(a) ? "ocupado" : "")"><label>@a</label></span>
+    }
+</div>
+<p class="mt-3">
+    @if (Model.Disponibles > 0)
+    {
+        <a asp-controller="Reservas" asp-action="Seleccionar" asp-route-id="@Model.Id" class="btn btn-primary">Reservar este vuelo</a>
+    }
+    <a asp-action="Buscar" class="btn btn-outline-secondary">Volver</a>
+</p>

@@ -1,0 +1,16 @@
+@model AerolineaVIP.Models.Reserva
+@inject Microsoft.Extensions.Options.IOptions<AerolineaVIP.Models.ReglasNegocio> Reglas
+@{ ViewData["Title"] = "Cancelar reserva"; }
+<h1 class="h3">Cancelar reserva @Model.Codigo</h1>
+<partial name="_ResumenVuelo" model="Model.Info" />
+<div class="alert alert-warning">Los asientos quedaran liberados. Las reservas pagadas solo se cancelan hasta @Reglas.Value.HorasCancelacionPagada horas antes de la salida.</div>
+<form asp-action="Cancelar" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label class="form-label" for="motivo">Motivo de la cancelacion</label>
+        <textarea name="motivo" id="motivo" class="form-control" maxlength="200" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-danger">Confirmar cancelacion</button>
+    <a asp-action="Detalle" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Volver</a>
+</form>

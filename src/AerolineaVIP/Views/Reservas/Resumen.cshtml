@@ -1,0 +1,31 @@
+@model AerolineaVIP.Models.Reserva
+@inject Microsoft.Extensions.Options.IOptions<AerolineaVIP.Models.ReglasNegocio> Reglas
+@{ ViewData["Title"] = "Confirmar reserva"; }
+<h1 class="h3">Confirme su reserva</h1>
+<partial name="_ResumenVuelo" model="Model.Info" />
+<div class="tarjeta mb-3">
+    <table class="table mb-0">
+        <thead><tr><th>Asiento</th><th>Pasajero</th><th>Identificacion</th><th>Correo</th></tr></thead>
+        <tbody>
+        @foreach (var p in Model.Pasajeros)
+        {
+            <tr><td>@p.Asiento</td><td>@p.Nombres @p.Apellidos</td><td>@p.Identificacion</td><td>@p.Correo</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p><strong>Total: @Model.Total.ToString("C2")</strong> &middot; La reserva se retiene @Reglas.Value.HorasRetencionReserva horas; pasado ese tiempo se libera automaticamente.</p>
+<form asp-action="Crear" method="post">
+    <input type="hidden" asp-for="VueloId" />
+    @for (int i = 0; i < Model.Pasajeros.Count; i++)
+    {
+        <input type="hidden" asp-for="Pasajeros[i].Asiento" />
+        <input type="hidden" asp-for="Pasajeros[i].Nombres" />
+        <input type="hidden" asp-for="Pasajeros[i].Apellidos" />
+        <input type="hidden" asp-for="Pasajeros[i].Identificacion" />
+        <input type="hidden" asp-for="Pasajeros[i].Correo" />
+        <input type="hidden" asp-for="Pasajeros[i].Telefono" />
+    }
+    <button type="submit" class="btn btn-dorado">Confirmar reserva</button>
+    <a asp-controller="Vuelos" asp-action="Buscar" class="btn btn-outline-secondary">Cancelar</a>
+</form>

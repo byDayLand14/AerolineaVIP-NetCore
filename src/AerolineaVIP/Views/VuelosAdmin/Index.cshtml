@@ -1,0 +1,27 @@
+@model IEnumerable<AerolineaVIP.Models.Vuelo>
+@{ ViewData["Title"] = "Vuelos"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Vuelos</h1>
+    <a asp-action="Create" class="btn btn-primary">Nuevo vuelo</a>
+</div>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead><tr><th>Fecha</th><th>Ruta</th><th>Aeronave</th><th>Salida</th><th>Llegada</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@(item.Fecha.ToString("dd/MM/yyyy"))</td><td>@(ViewBag.RutaNombres[item.RutaId])</td><td>@(ViewBag.AeronaveNombres[item.AeronaveId])</td><td>@(item.HoraSalida)</td><td>@(item.HoraLlegada)</td><td>@(item.Estado)</td>
+            <td class="text-end">
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalle</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                @if (User.IsInRole("Superusuario"))
+                {
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

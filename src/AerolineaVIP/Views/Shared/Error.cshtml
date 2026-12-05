@@ -1,0 +1,5 @@
+@model string
+@{ ViewData["Title"] = "Error"; }
+<h1 class="text-danger">Ocurrio un error</h1>
+<h2 class="text-danger">No se pudo procesar la solicitud.</h2>
+@if (!string.IsNullOrEmpty(Model)) { <p><strong>Request ID:</strong> <code>@Model</code></p> }

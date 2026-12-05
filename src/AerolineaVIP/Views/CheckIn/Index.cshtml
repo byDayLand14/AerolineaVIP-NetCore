@@ -1,0 +1,7 @@
+@model List<AerolineaVIP.Models.Reserva>
+@inject Microsoft.Extensions.Options.IOptions<AerolineaVIP.Models.ReglasNegocio> Reglas
+@{ ViewData["Title"] = "Check-in"; }
+<h1 class="h3">Check-in en linea</h1>
+<p class="text-muted">Disponible desde @Reglas.Value.HorasAperturaCheckIn horas hasta @Reglas.Value.HorasCierreCheckIn hora antes de la salida, solo para reservas pagadas.</p>
+@if (Model.Count == 0) { <div class="alert alert-info">No tiene reservas pagadas.</div> }
+@foreach (var f in Model) { <partial name="_TarjetaCheckIn" model="f" view-data="ViewData" /> }

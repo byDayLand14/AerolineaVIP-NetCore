@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Reportes"; }
+<h1 class="h3">Reportes</h1>
+<div class="row g-3">
+    <div class="col-md-5"><div class="tarjeta"><h5>Reservas por estado</h5>
+        <table class="table table-sm mb-0"><tbody>
+        @foreach (var (estado, n) in (List<(string, int)>)ViewBag.PorEstado) { <tr><td>@estado</td><td class="text-end">@n</td></tr> }
+        </tbody></table></div></div>
+    <div class="col-md-7"><div class="tarjeta"><h5>Ventas por dia (ultimos 14 dias)</h5>
+        <table class="table table-sm mb-0"><thead><tr><th>Dia</th><th>Compras</th><th class="text-end">Monto</th></tr></thead><tbody>
+        @foreach (var (dia, n, monto) in (List<(DateTime, int, decimal)>)ViewBag.PorDia) { <tr><td>@dia.ToString("dd/MM/yyyy")</td><td>@n</td><td class="text-end">@monto.ToString("C2")</td></tr> }
+        </tbody></table>
+        <p class="mt-2 mb-0"><strong>Total vendido: @(((decimal)ViewBag.Total).ToString("C2"))</strong></p></div></div>
+</div>

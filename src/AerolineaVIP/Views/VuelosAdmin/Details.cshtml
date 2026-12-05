@@ -1,0 +1,15 @@
+@model AerolineaVIP.Models.Vuelo
+@{ ViewData["Title"] = "Detalle de vuelo"; }
+
+<h1 class="h3">Detalle de vuelo</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Fecha</dt><dd class="col-sm-9">@(Model.Fecha.ToString("dd/MM/yyyy"))</dd>
+    <dt class="col-sm-3">Ruta</dt><dd class="col-sm-9">@(ViewBag.RutaNombres[Model.RutaId])</dd>
+    <dt class="col-sm-3">Aeronave</dt><dd class="col-sm-9">@(ViewBag.AeronaveNombres[Model.AeronaveId])</dd>
+    <dt class="col-sm-3">Salida</dt><dd class="col-sm-9">@(Model.HoraSalida)</dd>
+    <dt class="col-sm-3">Llegada</dt><dd class="col-sm-9">@(Model.HoraLlegada)</dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@(Model.Estado)</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver</a>

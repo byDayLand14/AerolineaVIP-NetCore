@@ -1,0 +1,28 @@
+@model AerolineaVIP.Models.Reserva
+@{ ViewData["Title"] = "Reserva " + Model.Codigo; }
+<h1 class="h3">Reserva @Model.Codigo <span class="badge bg-secondary">@Model.Estado</span></h1>
+<partial name="_ResumenVuelo" model="Model.Info" />
+<div class="tarjeta mb-3">
+    <table class="table mb-0">
+        <thead><tr><th>Asiento</th><th>Pasajero</th><th>Identificacion</th><th>Check-in</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var (asig, pas, hecho) in Model.Asientos)
+        {
+            <tr>
+                <td>@asig.Asiento</td>
+                <td>@pas?.NombreCompleto</td>
+                <td>@pas?.Identificacion</td>
+                <td>@(hecho ? "Realizado" : "Pendiente")</td>
+                <td class="text-end">@if (hecho) { <a asp-controller="Comprobantes" asp-action="Pase" asp-route-asignacionId="@asig.Id" class="btn btn-sm btn-outline-primary">Pase de abordar</a> }</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+<p><strong>Total: @Model.Total.ToString("C2")</strong>
+@if (Model.Estado == "Pendiente") { <text> &middot; Vence el @Model.FechaExpiracion.ToString("dd/MM/yyyy HH:mm")</text> }
+@if (!string.IsNullOrEmpty(Model.MotivoCancelacion)) { <text> &middot; Motivo de cancelacion: @Model.MotivoCancelacion</text> }
+</p>
+@if (Model.PuedePagar) { <a asp-controller="Compras" asp-action="Pagar" asp-route-id="@Model.Id" class="btn btn-dorado">Pagar ahora</a> }
+@if (Model.PuedeCancelar) { <a asp-action="Cancelar" asp-route-id="@Model.Id" class="btn btn-outline-danger">Cancelar reserva</a> }
+<a asp-action="Mis" class="btn btn-outline-secondary">Volver</a>

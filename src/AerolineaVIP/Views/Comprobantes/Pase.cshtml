@@ -1,0 +1,20 @@
+@model AerolineaVIP.Models.Vuelo
+@{
+    ViewData["Title"] = "Pase de abordar";
+    var pas = ViewBag.Pasajero as AerolineaVIP.Models.Pasajero;
+    var res = ViewBag.Reserva as AerolineaVIP.Models.Reserva;
+}
+<div class="pase">
+    <div class="d-flex justify-content-between"><h1 class="h4 mb-0">PASE DE ABORDAR</h1><span class="fw-bold">Aerolinea <span style="color:var(--vip-dorado)">VIP</span></span></div>
+    <hr />
+    <div class="row">
+        <div class="col-md-6"><small class="text-muted">Pasajero</small><div class="fs-5">@pas?.NombreCompleto</div><small class="text-muted">Identificacion</small><div>@pas?.Identificacion</div></div>
+        <div class="col-md-6"><small class="text-muted">Vuelo</small><div class="fs-5">@Model.Origen.Codigo &rarr; @Model.Destino.Codigo</div><small class="text-muted">Fecha</small><div>@Model.Fecha.ToString("dd/MM/yyyy")</div></div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-4"><small class="text-muted">Salida</small><div class="fs-5">@Model.HoraSalida</div></div>
+        <div class="col-4"><small class="text-muted">Asiento</small><div class="fs-5">@ViewBag.Asiento</div></div>
+        <div class="col-4"><small class="text-muted">Reserva</small><div class="fs-5">@res?.Codigo</div></div>
+    </div>
+</div>
+<button class="btn btn-primary mt-3 no-print" onclick="window.print()">Imprimir</button>

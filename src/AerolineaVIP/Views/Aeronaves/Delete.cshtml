@@ -1,0 +1,16 @@
+@model AerolineaVIP.Models.Aeronave
+@{ ViewData["Title"] = "Eliminar aeronave"; }
+
+<h1 class="h3">Eliminar aeronave</h1>
+<div class="alert alert-warning">Esta accion no se puede deshacer. Confirme que desea eliminar el registro.</div>
+<dl class="row">
+    <dt class="col-sm-3">Matricula</dt><dd class="col-sm-9">@(Model.Matricula)</dd>
+    <dt class="col-sm-3">Modelo</dt><dd class="col-sm-9">@(Model.Modelo)</dd>
+    <dt class="col-sm-3">Capacidad</dt><dd class="col-sm-9">@(Model.Capacidad)</dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@(Model.Estado)</dd>
+</dl>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

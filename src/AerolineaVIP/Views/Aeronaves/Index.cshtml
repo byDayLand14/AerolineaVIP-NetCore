@@ -1,0 +1,27 @@
+@model IEnumerable<AerolineaVIP.Models.Aeronave>
+@{ ViewData["Title"] = "Aeronaves"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Aeronaves</h1>
+    <a asp-action="Create" class="btn btn-primary">Nuevo aeronave</a>
+</div>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+    <thead><tr><th>Matricula</th><th>Modelo</th><th>Capacidad</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@(item.Matricula)</td><td>@(item.Modelo)</td><td>@(item.Capacidad)</td><td>@(item.Estado)</td>
+            <td class="text-end">
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Detalle</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+                @if (User.IsInRole("Superusuario"))
+                {
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

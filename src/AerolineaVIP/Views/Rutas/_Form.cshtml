@@ -1,0 +1,37 @@
+@model AerolineaVIP.Models.Ruta
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+    <div class="mb-3">
+        <label asp-for="OrigenId" class="form-label"></label>
+        <select asp-for="OrigenId" class="form-select" asp-items="(SelectList)ViewBag.Aeropuertos"><option value="">-- Seleccione --</option></select>
+        <span asp-validation-for="OrigenId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DestinoId" class="form-label"></label>
+        <select asp-for="DestinoId" class="form-select" asp-items="(SelectList)ViewBag.Aeropuertos"><option value="">-- Seleccione --</option></select>
+        <span asp-validation-for="DestinoId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DiasOperacion" class="form-label"></label>
+        <input asp-for="DiasOperacion" class="form-control" />
+        <span asp-validation-for="DiasOperacion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Horarios" class="form-label"></label>
+        <input asp-for="Horarios" class="form-control" />
+        <span asp-validation-for="Horarios" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DuracionMinutos" class="form-label"></label>
+        <input asp-for="DuracionMinutos" class="form-control" type="number" />
+        <span asp-validation-for="DuracionMinutos" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Precio" class="form-label"></label>
+        <input asp-for="Precio" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Activa" class="form-check-input" />
+        <label asp-for="Activa" class="form-check-label"></label>
+    </div>

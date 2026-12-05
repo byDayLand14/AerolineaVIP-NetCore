@@ -1,0 +1,23 @@
+@model AerolineaVIP.Models.Aeronave
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+    <div class="mb-3">
+        <label asp-for="Matricula" class="form-label"></label>
+        <input asp-for="Matricula" class="form-control" />
+        <span asp-validation-for="Matricula" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Modelo" class="form-label"></label>
+        <input asp-for="Modelo" class="form-control" />
+        <span asp-validation-for="Modelo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Capacidad" class="form-label"></label>
+        <input asp-for="Capacidad" class="form-control" type="number" />
+        <span asp-validation-for="Capacidad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select" asp-items="(SelectList)ViewBag.Estados"><option value="">-- Seleccione --</option></select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>

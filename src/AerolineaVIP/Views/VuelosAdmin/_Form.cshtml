@@ -1,0 +1,28 @@
+@model AerolineaVIP.Models.Vuelo
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+    <div class="mb-3">
+        <label asp-for="Fecha" class="form-label"></label>
+        <input asp-for="Fecha" class="form-control" type="date" />
+        <span asp-validation-for="Fecha" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="RutaId" class="form-label"></label>
+        <select asp-for="RutaId" class="form-select" asp-items="(SelectList)ViewBag.Rutas"><option value="">-- Seleccione --</option></select>
+        <span asp-validation-for="RutaId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AeronaveId" class="form-label"></label>
+        <select asp-for="AeronaveId" class="form-select" asp-items="(SelectList)ViewBag.Aeronaves"><option value="">-- Seleccione --</option></select>
+        <span asp-validation-for="AeronaveId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="HoraSalida" class="form-label"></label>
+        <input asp-for="HoraSalida" class="form-control" />
+        <span asp-validation-for="HoraSalida" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Estado" class="form-label"></label>
+        <select asp-for="Estado" class="form-select" asp-items="(SelectList)ViewBag.EstadosVuelo"><option value="">-- Seleccione --</option></select>
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>

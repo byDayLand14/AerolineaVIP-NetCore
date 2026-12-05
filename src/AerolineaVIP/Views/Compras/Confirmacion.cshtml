@@ -1,0 +1,11 @@
+@model AerolineaVIP.Models.Compra
+@{ ViewData["Title"] = "Compra confirmada"; }
+<div class="tarjeta text-center">
+    <h1 class="h3 text-success">Compra confirmada</h1>
+    <p>Reserva <strong>@ViewBag.Codigo</strong> pagada por <strong>@Model.Total.ToString("C2")</strong> el @Model.Fecha.ToString("dd/MM/yyyy HH:mm").</p>
+    @if (ViewBag.ComprobanteId != null)
+    {
+        <a asp-controller="Comprobantes" asp-action="Ver" asp-route-id="@ViewBag.ComprobanteId" class="btn btn-primary">Ver comprobante</a>
+    }
+    <a asp-controller="Reservas" asp-action="Mis" class="btn btn-outline-secondary">Mis reservas</a>
+</div>

@@ -1,0 +1,13 @@
+@model AerolineaVIP.Models.Pasajero
+@{ ViewData["Title"] = "Detalle de pasajero"; }
+
+<h1 class="h3">Detalle de pasajero</h1>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@(Model.NombreCompleto)</dd>
+    <dt class="col-sm-3">Identificacion</dt><dd class="col-sm-9">@(Model.Identificacion)</dd>
+    <dt class="col-sm-3">Correo</dt><dd class="col-sm-9">@(Model.Correo)</dd>
+    <dt class="col-sm-3">Telefono</dt><dd class="col-sm-9">@(Model.Telefono)</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Volver</a>

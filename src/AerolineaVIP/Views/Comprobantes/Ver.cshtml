@@ -1,0 +1,22 @@
+@model AerolineaVIP.Models.Comprobante
+@{
+    ViewData["Title"] = "Comprobante " + Model.Numero;
+    var fila = ViewBag.Fila as AerolineaVIP.Models.Reserva;
+    var pago = ViewBag.Pago as AerolineaVIP.Models.Pago;
+}
+<div class="tarjeta">
+    <h1 class="h3">Comprobante electronico @Model.Numero</h1>
+    <p class="text-muted">Emitido el @Model.Fecha.ToString("dd/MM/yyyy HH:mm")</p>
+    <p>@Model.Detalle</p>
+    @if (fila != null)
+    {
+        <partial name="_ResumenVuelo" model="fila.Info" />
+        <ul>
+        @foreach (var (asig, pas, _) in fila.Asientos) { <li>Asiento @asig.Asiento - @pas?.NombreCompleto (@pas?.Identificacion)</li> }
+        </ul>
+    }
+    @if (pago != null) { <p>Metodo: @pago.Metodo, tarjeta terminada en @pago.UltimosDigitos</p> }
+    <h4>Total: @Model.Total.ToString("C2")</h4>
+    <button class="btn btn-primary no-print" onclick="window.print()">Imprimir</button>
+    <a asp-action="Mis" class="btn btn-outline-secondary no-print">Volver</a>
+</div>

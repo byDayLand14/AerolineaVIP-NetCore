@@ -1,0 +1,43 @@
+@model List<Microsoft.AspNetCore.Identity.IdentityUser>
+@{
+    var rolesDisponibles = (List<string>)ViewBag.RolesDisponibles;
+    var rolesUsuarios = (Dictionary<string, List<string>>)ViewBag.RolesUsuarios;
+}
+@{ ViewData["Title"] = "Usuarios y roles"; }
+<h1 class="h3">Usuarios y roles</h1>
+@if (!(bool)ViewBag.EsSuperusuario)
+{
+    <div class="alert alert-info">Como Administrador solo puede asignar los roles Counter y Pasajero. Los roles de gestion los asigna el Superusuario.</div>
+}
+<table class="table bg-white align-middle">
+    <thead><tr><th>Usuario</th><th>Correo</th><th>Roles</th><th>Asignar rol</th></tr></thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.UserName</td>
+            <td>@u.Email</td>
+            <td>
+                @foreach (var r in rolesUsuarios[u.Id])
+                {
+                    <form asp-action="Quitar" method="post" class="d-inline">
+                        <input type="hidden" name="usuarioId" value="@u.Id" /><input type="hidden" name="rol" value="@r" />
+                        <span class="badge bg-primary">@r
+                            @if (rolesDisponibles.Contains(r)) { <button class="btn btn-sm btn-link text-white p-0 ms-1" title="Quitar" onclick="return confirm('Quitar el rol @r a @u.UserName?')">&times;</button> }
+                        </span>
+                    </form>
+                }
+            </td>
+            <td>
+                <form asp-action="Asignar" method="post" class="d-flex gap-1">
+                    <input type="hidden" name="usuarioId" value="@u.Id" />
+                    <select name="rol" class="form-select form-select-sm">
+                        @foreach (var r in rolesDisponibles.Where(r => !rolesUsuarios[u.Id].Contains(r))) { <option>@r</option> }
+                    </select>
+                    <button class="btn btn-sm btn-primary">Asignar</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

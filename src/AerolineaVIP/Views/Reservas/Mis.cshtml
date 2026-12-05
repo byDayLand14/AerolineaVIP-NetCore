@@ -1,0 +1,17 @@
+@model List<AerolineaVIP.Models.Reserva>
+@{ ViewData["Title"] = "Mis reservas"; }
+<h1 class="h3">Mis reservas</h1>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <select name="estado" class="form-select">
+            <option value="">Todos los estados</option>
+            @foreach (var e in new[] { "Pendiente", "Pagada", "Cancelada", "Expirada" })
+            {
+                <option value="@e" selected="@((string?)ViewBag.Estado == e)">@e</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3"><input type="date" name="desde" class="form-control" value="@(((DateTime?)ViewBag.Desde)?.ToString("yyyy-MM-dd"))" /></div>
+    <div class="col-md-2"><button class="btn btn-primary">Filtrar</button></div>
+</form>
+<partial name="_TablaReservas" model="Model" />

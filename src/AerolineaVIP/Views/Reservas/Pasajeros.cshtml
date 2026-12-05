@@ -1,0 +1,26 @@
+@model AerolineaVIP.Models.Reserva
+@{ ViewData["Title"] = "Datos de pasajeros"; }
+<h1 class="h3">Datos de los pasajeros</h1>
+<partial name="_ResumenVuelo" model="Model.Info" />
+<form asp-action="Pasajeros" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="VueloId" />
+    @for (int i = 0; i < Model.Pasajeros.Count; i++)
+    {
+        <div class="tarjeta mb-3">
+            <h5>Asiento @Model.Pasajeros[i].Asiento</h5>
+            <input type="hidden" asp-for="Pasajeros[i].Asiento" />
+            <div class="row g-2">
+                <div class="col-md-6"><label asp-for="Pasajeros[i].Nombres" class="form-label"></label><input asp-for="Pasajeros[i].Nombres" class="form-control" /><span asp-validation-for="Pasajeros[i].Nombres" class="text-danger"></span></div>
+                <div class="col-md-6"><label asp-for="Pasajeros[i].Apellidos" class="form-label"></label><input asp-for="Pasajeros[i].Apellidos" class="form-control" /><span asp-validation-for="Pasajeros[i].Apellidos" class="text-danger"></span></div>
+                <div class="col-md-4"><label asp-for="Pasajeros[i].Identificacion" class="form-label"></label><input asp-for="Pasajeros[i].Identificacion" class="form-control" /><span asp-validation-for="Pasajeros[i].Identificacion" class="text-danger"></span></div>
+                <div class="col-md-4"><label asp-for="Pasajeros[i].Correo" class="form-label"></label><input asp-for="Pasajeros[i].Correo" class="form-control" /><span asp-validation-for="Pasajeros[i].Correo" class="text-danger"></span></div>
+                <div class="col-md-4"><label asp-for="Pasajeros[i].Telefono" class="form-label"></label><input asp-for="Pasajeros[i].Telefono" class="form-control" /><span asp-validation-for="Pasajeros[i].Telefono" class="text-danger"></span></div>
+            </div>
+        </div>
+    }
+    <p><strong>Total estimado: @((Model.Info!.Ruta.Precio * Model.Pasajeros.Count).ToString("C2"))</strong></p>
+    <button type="submit" class="btn btn-primary">Revisar reserva</button>
+    <a asp-action="Seleccionar" asp-route-id="@Model.VueloId" class="btn btn-outline-secondary">Cambiar asientos</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,33 @@
+@model List<AerolineaVIP.Models.Compra>
+@{ var ocupacion = (List<(string Descripcion, int Ocupados, int Capacidad)>)ViewBag.Ocupacion; }
+@{ ViewData["Title"] = "Panel"; }
+<h1 class="h3">Panel de administracion</h1>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3"><div class="tarjeta kpi"><div class="valor">@ViewBag.VuelosProgramados</div>Vuelos programados</div></div>
+    <div class="col-6 col-md-3"><div class="tarjeta kpi"><div class="valor">@ViewBag.AeronavesDisponibles / @ViewBag.AeronavesTotales</div>Aeronaves disponibles</div></div>
+    <div class="col-6 col-md-3"><div class="tarjeta kpi"><div class="valor">@ViewBag.ReservasActivas</div>Reservas pendientes</div></div>
+    <div class="col-6 col-md-3"><div class="tarjeta kpi"><div class="valor">@ViewBag.ReservasPagadas</div>Reservas pagadas</div></div>
+    <div class="col-6 col-md-3"><div class="tarjeta kpi"><div class="valor">@(((decimal)ViewBag.Ventas).ToString("C2"))</div>Ventas</div></div>
+    <div class="col-6 col-md-3"><div class="tarjeta kpi"><div class="valor">@ViewBag.CheckInsHoy</div>Check-ins hoy</div></div>
+</div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="tarjeta"><h5>Ocupacion de proximos vuelos</h5>
+        @foreach (var o in ocupacion)
+        {
+            var pct = o.Capacidad == 0 ? 0 : o.Ocupados * 100 / o.Capacidad;
+            <div class="mb-2"><small>@o.Descripcion (@o.Ocupados/@o.Capacidad)</small>
+                <div class="progress"><div class="progress-bar" role="progressbar" style="width:@pct%">@pct%</div></div></div>
+        }
+        @if (ocupacion.Count == 0) { <p class="text-muted mb-0">Sin vuelos programados.</p> }
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="tarjeta"><h5>Compras recientes</h5>
+        <table class="table table-sm mb-0"><tbody>
+        @foreach (var c in Model) { <tr><td>@c.Fecha.ToString("dd/MM HH:mm")</td><td class="text-end">@c.Total.ToString("C2")</td></tr> }
+        </tbody></table>
+        @if (Model.Count == 0) { <p class="text-muted mb-0">Aun no hay compras.</p> }
+        </div>
+    </div>
+</div>

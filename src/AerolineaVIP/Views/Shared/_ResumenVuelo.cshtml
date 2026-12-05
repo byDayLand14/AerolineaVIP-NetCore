@@ -1,0 +1,5 @@
+@model AerolineaVIP.Models.Vuelo
+<div class="tarjeta mb-3">
+    <strong>@Model.Origen.Ciudad (@Model.Origen.Codigo) &rarr; @Model.Destino.Ciudad (@Model.Destino.Codigo)</strong><br />
+    @Model.Fecha.ToString("dd/MM/yyyy") &middot; salida @Model.HoraSalida &middot; llegada @Model.HoraLlegada &middot; @Model.Ruta.Precio.ToString("C2") por asiento
+</div>

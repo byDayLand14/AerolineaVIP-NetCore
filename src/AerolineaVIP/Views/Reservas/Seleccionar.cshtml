@@ -1,0 +1,29 @@
+@model AerolineaVIP.Models.Vuelo
+@inject Microsoft.Extensions.Options.IOptions<AerolineaVIP.Models.ReglasNegocio> Reglas
+@{ ViewData["Title"] = "Seleccion de asientos"; }
+<h1 class="h3">Seleccione sus asientos</h1>
+<partial name="_ResumenVuelo" model="Model" />
+<form asp-action="Pasajeros" method="get">
+    <input type="hidden" name="vueloId" value="@Model.Id" />
+    <div class="tarjeta mb-3">
+        @foreach (var a in Reglas.Value.Asientos)
+        {
+            var ocupado = Model.Ocupados.Contains(a);
+            <span class="asiento @(ocupado ? "ocupado" : "")">
+                <input type="checkbox" name="asientos" value="@a" id="as-@a" disabled="@ocupado" />
+                <label for="as-@a">@a</label>
+            </span>
+        }
+        <p class="text-muted mt-2 mb-0">Maximo @Reglas.Value.CapacidadMaxima pasajeros por reserva. Los asientos tachados no estan disponibles.</p>
+    </div>
+    <button type="submit" class="btn btn-primary" id="continuar" disabled>Continuar</button>
+    <a asp-controller="Vuelos" asp-action="Buscar" class="btn btn-outline-secondary">Volver</a>
+</form>
+@section Scripts {
+<script>
+    $(function () {
+        var $b = $('#continuar');
+        $('input[name=asientos]').on('change', function () { $b.prop('disabled', $('input[name=asientos]:checked').length === 0); });
+    });
+</script>
+}

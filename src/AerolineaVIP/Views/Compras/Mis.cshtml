@@ -1,0 +1,24 @@
+@model List<AerolineaVIP.Models.Compra>
+@{ ViewData["Title"] = "Mis compras"; }
+<h1 class="h3">Mis compras y pagos</h1>
+@if (Model.Count == 0) { <div class="alert alert-info">Aun no tiene compras.</div> }
+else
+{
+    var reservas = (Dictionary<string, AerolineaVIP.Models.Reserva>)ViewBag.Reservas;
+    var pagos = (List<AerolineaVIP.Models.Pago>)ViewBag.Pagos;
+    <table class="table bg-white">
+        <thead><tr><th>Fecha</th><th>Reserva</th><th>Total</th><th>Estado</th><th>Pagos</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@(reservas.TryGetValue(c.ReservaId, out var r) ? r.Codigo : "-")</td>
+                <td>@c.Total.ToString("C2")</td>
+                <td>@c.Estado</td>
+                <td>@string.Join(", ", pagos.Where(p => p.CompraId == c.Id).Select(p => p.Estado))</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

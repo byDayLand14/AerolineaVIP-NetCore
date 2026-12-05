@@ -1,0 +1,14 @@
+@model List<AerolineaVIP.Models.Reserva>
+@{ ViewData["Title"] = "Mostrador"; ViewData["Volver"] = "counter"; }
+<h1 class="h3">Atencion en mostrador</h1>
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4"><input name="codigo" class="form-control" placeholder="Codigo de reserva" value="@ViewBag.Codigo" /></div>
+    <div class="col-md-2"><button class="btn btn-primary">Buscar</button></div>
+</form>
+@if (ViewBag.SinResultados == true) { <div class="alert alert-warning">No existe una reserva con ese codigo.</div> }
+@foreach (var f in Model)
+{
+    <partial name="_TarjetaCheckIn" model="f" view-data="ViewData" />
+    <p><a asp-controller="Reservas" asp-action="Detalle" asp-route-id="@f.Id" class="btn btn-sm btn-outline-secondary">Ver detalle</a>
+    @if (f.PuedePagar) { <a asp-controller="Compras" asp-action="Pagar" asp-route-id="@f.Id" class="btn btn-sm btn-dorado">Cobrar</a> }</p>
+}

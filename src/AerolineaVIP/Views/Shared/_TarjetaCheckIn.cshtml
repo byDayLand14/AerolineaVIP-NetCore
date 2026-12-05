@@ -1,0 +1,38 @@
+@model AerolineaVIP.Models.Reserva
+@{
+    var ventanas = (Dictionary<string, (bool Elegible, string? Motivo)>)ViewBag.Ventanas;
+    var v = ventanas[Model.Id];
+    var volver = (string?)ViewData["Volver"];
+}
+<div class="tarjeta mb-3">
+    <div class="d-flex justify-content-between">
+        <div><strong>@Model.Codigo</strong> &middot; @Model.Info.Origen.Codigo - @Model.Info.Destino.Codigo &middot; @Model.Info.Fecha.ToString("dd/MM/yyyy") @Model.Info.HoraSalida</div>
+        <span class="badge bg-secondary align-self-start">@Model.Estado</span>
+    </div>
+    @if (!v.Elegible) { <div class="text-muted small mt-1">@v.Motivo</div> }
+    <table class="table mb-0 mt-2">
+        <tbody>
+        @foreach (var (asig, pas, hecho) in Model.Asientos)
+        {
+            <tr>
+                <td>@asig.Asiento</td>
+                <td>@pas?.NombreCompleto</td>
+                <td class="text-end">
+                    @if (hecho)
+                    {
+                        <a asp-controller="Comprobantes" asp-action="Pase" asp-route-asignacionId="@asig.Id" class="btn btn-sm btn-outline-primary">Pase de abordar</a>
+                    }
+                    else if (v.Elegible && Model.Estado == "Pagada")
+                    {
+                        <form asp-controller="CheckIn" asp-action="Realizar" method="post" class="d-inline">
+                            <input type="hidden" name="asignacionId" value="@asig.Id" />
+                            <input type="hidden" name="volver" value="@volver" />
+                            <button class="btn btn-sm btn-primary">Hacer check-in</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
